@@ -1,0 +1,12 @@
+.venv/
+runtime/
+models/
+temp/
+运行日志/
+输出文稿/
+归档文件/
+整理结果/
+__pycache__/
+*.pyc
+*.log
+发行版/
