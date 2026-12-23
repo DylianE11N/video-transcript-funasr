@@ -1,4 +1,4 @@
-﻿param([switch]$Offline,[string]$Target='',[switch]$NoShortcut,[switch]$KeepDownloads)
+param([string]$Target='', [switch]$NoShortcut, [string]$ManualDir='')
 $ErrorActionPreference = 'Stop'
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
@@ -7,10 +7,9 @@ try {
   New-Item -ItemType Directory -Path $tempDir | Out-Null
   Expand-Archive -LiteralPath (Join-Path $PSScriptRoot 'runtime.zip') -DestinationPath $tempDir
   $argsList = @((Join-Path $PSScriptRoot 'install.py'))
-  if ($Offline) { $argsList += '--offline' }
   if ($Target) { $argsList += @('--target', $Target) }
   if ($NoShortcut) { $argsList += '--no-shortcut' }
-  if ($KeepDownloads) { $argsList += '--keep-downloads' }
+  if ($ManualDir) { $argsList += @('--manual-dir', $ManualDir) }
   & (Join-Path $tempDir 'python.exe') @argsList
   if ($LASTEXITCODE -ne 0) { throw "安装程序退出，代码 $LASTEXITCODE" }
 } catch {

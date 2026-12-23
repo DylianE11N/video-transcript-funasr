@@ -1,0 +1,20 @@
+手动下载说明（Windows x64 / Python 3.11）
+
+选择一个手动下载目录，下面建立 wheels 和 models 两个文件夹。在安装器中选择此目录后重试。
+
+1. Python 依赖
+安装器日志会显示失败的具体软件包。联网电脑可使用 Python 3.11 x64，在安装程序文件夹运行：
+python -m pip wheel -r requirements-lock.txt --wheel-dir wheels --extra-index-url https://download.pytorch.org/whl/cu124
+如有源码包需要编译，联网电脑可能需要 C++ 构建工具。将生成的全部 wheel 放进手动目录的 wheels 文件夹。下载及安装的版本需匹配 Windows x64 和 Python 3.11。
+官方包源：https://pypi.org/ ；PyTorch CUDA 包：https://download.pytorch.org/whl/cu124/
+
+2. 模型
+安装器弹窗会给出失败模型的网页。需下载完整模型仓库，包括 config.yaml、全部权重文件和其他文件，而非只下载网页或单个权重。可在已安装 Git 和 Git LFS 的联网电脑运行下面对应命令（Git LFS 请先执行 git lfs install），再把所得文件夹放到手动目录的 models 文件夹内：
+git clone https://www.modelscope.cn/iic/punc_ct-transformer_cn-en-common-vocab471067-large.git iic--punc_ct-transformer_cn-en-common-vocab471067-large
+git clone https://www.modelscope.cn/iic/speech_campplus_sv_zh-cn_16k-common.git iic--speech_campplus_sv_zh-cn_16k-common
+git clone https://www.modelscope.cn/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch.git iic--speech_fsmn_vad_zh-cn-16k-common-pytorch
+git clone https://www.modelscope.cn/iic/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch.git iic--speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch
+在模型文件夹执行 git lfs pull，确认权重为实际大文件，不是 LFS 指针。模型应满足 models\iic--模型名\config.yaml 的结构；缺失其他模型时安装器仍会在线下载。
+模型页面：https://modelscope.cn/models
+
+手动目录不会被安装器删除；安装失败时只清理本次新建的安装目录。手动下载的资源可能很大，下载必须使用可信来源并自行检查许可。

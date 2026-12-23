@@ -4,11 +4,11 @@ Windows 10/11（64 位）本地音视频转写工具，使用 FunASR、FFmpeg �
 
 ## 安装
 
-下载 Release 中的 `installer.zip`、`offline-manifest.json` 和全部 `offline.partNNN`，放在同一文件夹。解压安装程序，并双击里面的“一键安装.bat”。安装器优先尝试联网获取经过验证的锁定版本，联网失败时自动使用离线分卷；也可以勾选“仅使用离线资源”。离线分卷须与解压后的安装程序文件夹同级，或放在该文件夹内。
+从 [v2.0.0 发行页面](https://github.com/DylianE11N/video-transcript-funasr/releases/tag/v2.0.0) 下载 `installer.zip`，解压后双击“一键安装.bat”。安装包仅包含程序与 Python 启动环境，不包含离线模型或大型依赖。安装时需要联网下载经过验证版本的依赖和模型，下载量和安装后占用空间仍然较大；请预留至少 12 GB 可用空间。
 
-安装到当前用户指定的新目录，自动配置 Python 3.11、FFmpeg、模型和隔离依赖，并创建桌面快捷方式。需要至少 12 GB 可用空间。默认在安装成功后删除下载的离线分卷与清单；如需留作以后重新安装，请取消勾选对应选项。安装失败时保留分卷。Python 和模型缓存在安装目录内，不需要管理员权限。Windows 显卡驱动由用户自行安装；有兼容 NVIDIA GPU 时使用 CUDA，否则自动使用 CPU。仅支持 x64，不承诺支持 Windows 7/8、ARM、macOS 或 Linux。
+如果下载失败，安装器会显示失败的组件、详细错误和相关下载链接。可以按安装程序内的“手动下载说明.txt”，把 wheel 包或完整模型放到手动下载目录，并在安装器选择该目录后重试。手动下载目录不会被删除。Python 和模型安装在指定的新目录内，不需要管理员权限，默认创建桌面快捷方式。Windows 显卡驱动由用户自行安装；有兼容 NVIDIA GPU 时使用 CUDA，否则可选择 CPU。仅支持 Windows 10/11 x64。
 
-不同步骤耗时差异很大，模型首次加载和长录音可能需要较长时间。联网模式使用 `requirements-lock.txt` 中已验证的版本，不会自动追随可能破坏兼容性的最新版本；在线模型由对应 ModelScope 模型仓库获取，失败时退回离线模型。请优先安装包含全部分卷的完整 Release。
+联网安装使用 `requirements-lock.txt` 锁定的版本，不会自动追随最新版本。长录音转写及模型首次加载可能需要较长时间。
 
 ## 使用
 
@@ -16,7 +16,7 @@ Windows 10/11（64 位）本地音视频转写工具，使用 FunASR、FFmpeg �
 
 ## 开发
 
-本仓库不包含用户录音、个人文稿、模型权重、虚拟环境或运行日志。源码对应发行版的 Python 3.11 依赖版本见 `requirements-lock.txt`；PyTorch CUDA 12.4 构建需从 PyTorch CUDA 软件源安装。`build_release.py` 是在原项目环境中生成本机离线分卷的构建工具，不需要上传已安装的 `.venv` 或模型缓存到 Git 仓库。
+本仓库不包含用户录音、个人文稿、模型权重、虚拟环境或运行日志。源码对应发行版的 Python 3.11 依赖版本见 `requirements-lock.txt`；PyTorch CUDA 12.4 构建需从 PyTorch CUDA 软件源安装。`build_release.py` 使用本机 Python runtime 构建轻量在线安装包，不包含已安装的 `.venv` 或模型缓存。
 
 ## 第三方依赖和模型
 
